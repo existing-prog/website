@@ -140,6 +140,17 @@
     place-content: center;
     margin: 0;
     pointer-events: none;
+    // La question se pose sur la carte, qui ne fait que 82 % de la scène au
+    // départ : taille calée sur environ 70 % de sa largeur, et largeur bornée
+    // pour qu’un rendu plus large passe à la ligne au lieu de déborder.
+    padding-inline: 14%;
+    h2 {
+      font-size: clamp(36px, 3.7vw, 54px);
+      text-wrap: balance;
+    }
+    .eyebrow {
+      justify-self: center;
+    }
   }
   .tw-worlds {
     width: 100%;

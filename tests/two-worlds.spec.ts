@@ -60,6 +60,42 @@ test("after a refresh mid-split, scrolling back joins the two halves again", asy
   await expect.poll(gap).toBeLessThan(2);
 });
 
+for (const viewport of [
+  { width: 1024, height: 700 },
+  { width: 1230, height: 760 },
+  { width: 1440, height: 900 },
+  { width: 1920, height: 1080 },
+]) {
+  test(`the question stays inside the card at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("");
+    await expect(page.locator(".tw-section")).toHaveAttribute("data-scene", "animated");
+    await page.evaluate(() => document.fonts.ready);
+    await scrollWorlds(page, 0);
+    await page.waitForTimeout(800);
+    const fit = await page.evaluate(() => {
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector(".tw-question h2")!);
+      const text = range.getBoundingClientRect();
+      const eyebrow = document
+        .querySelector(".tw-question .eyebrow")!
+        .getBoundingClientRect();
+      const left = document
+        .querySelector(".tw-world-academic")!
+        .getBoundingClientRect().left;
+      const right = document
+        .querySelector(".tw-world-restaurants")!
+        .getBoundingClientRect().right;
+      return {
+        margin: Math.min(text.left - left, right - text.right),
+        eyebrowOffset: Math.abs(eyebrow.left + eyebrow.width / 2 - (left + right) / 2),
+      };
+    });
+    expect(fit.margin).toBeGreaterThanOrEqual(60);
+    expect(fit.eyebrowOffset).toBeLessThanOrEqual(2);
+  });
+}
+
 test("on a phone the two worlds are plain stacked links", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("");

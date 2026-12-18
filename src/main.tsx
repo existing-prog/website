@@ -740,7 +740,6 @@ function App() {
                     <br />
                     {tr("next move a")} <em>{tr("good one.")}</em>
                   </h2>
-                  <Mark />
                 </div>
                 <div className="closing-bottom">
                   <p>

@@ -46,19 +46,15 @@ for (const viewport of [
   });
 }
 for (const width of [1475, 1024, 768, 390]) {
-  test(`closing ornament never overlaps the heading at ${width}px`, async ({ page }) => {
+  test(`closing heading stands alone and fits at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("en/");
     await page.evaluate(() => document.fonts.ready);
     for (const name of ["Français", "English"]) {
       await page.locator("header").getByRole("button", { name, exact: true }).click();
-      const star = page.locator(".closing-heading > .star-mark");
-      if (width <= 760) await expect(star).toBeHidden();
-      else {
-        const a = await page.locator(".closing-heading h2").boundingBox();
-        const b = await star.boundingBox();
-        expect(b!.x).toBeGreaterThanOrEqual(a!.x + a!.width + 20);
-      }
+      await expect(page.locator(".closing-section .star-mark")).toHaveCount(0);
+      const box = await page.locator(".closing-heading h2").boundingBox();
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width);
     }
   });
 }

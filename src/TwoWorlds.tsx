@@ -47,15 +47,21 @@ export default function TwoWorlds() {
         // 1. La question s’efface.
         tl.to(q(".tw-question"), { opacity: 0, scale: 0.92, duration: 0.25 }, 0.05);
         // 2. La carte se scinde : chaque moitié part de son côté et s’agrandit.
+        // `x: 0` explicite : au recalcul de ScrollTrigger (redimensionnement,
+        // chargement tardif) en plein mouvement, GSAP relit la transformation
+        // affichée et en tirait un décalage en pixels qui restait ensuite, d’où
+        // deux moitiés écartées au lieu d’une carte unique en remontant.
         tl.fromTo(
           q(".tw-world-academic"),
           {
+            x: 0,
             xPercent: 0,
             scale: 0.82,
             borderTopRightRadius: 0,
             borderBottomRightRadius: 0,
           },
           {
+            x: 0,
             xPercent: -4,
             scale: 1,
             borderTopRightRadius: 24,
@@ -66,8 +72,15 @@ export default function TwoWorlds() {
           0.2,
         ).fromTo(
           q(".tw-world-restaurants"),
-          { xPercent: 0, scale: 0.82, borderTopLeftRadius: 0, borderBottomLeftRadius: 0 },
           {
+            x: 0,
+            xPercent: 0,
+            scale: 0.82,
+            borderTopLeftRadius: 0,
+            borderBottomLeftRadius: 0,
+          },
+          {
+            x: 0,
             xPercent: 4,
             scale: 1,
             borderTopLeftRadius: 24,

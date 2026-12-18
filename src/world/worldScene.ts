@@ -132,6 +132,7 @@ const threadFragment = /* glsl */ `
   uniform float uDraw;
   uniform float uTime;
   uniform float uIntensity;
+  uniform float uShow;
   uniform vec2 uRes;
   varying float vU;
   varying float vDepth;
@@ -146,7 +147,7 @@ const threadFragment = /* glsl */ `
     // Zone calme au centre de l’écran, là où se posent les titres.
     vec2 q = (gl_FragCoord.xy / uRes - 0.5) * vec2(1.0, 1.3);
     float calm = smoothstep(0.14, 0.42, length(q));
-    float a = (drawn * pulse + head) * fogFade(vDepth) * near * calm * uIntensity;
+    float a = (drawn * pulse + head) * fogFade(vDepth) * near * calm * uIntensity * uShow;
     gl_FragColor = vec4(uColor * a, a);
   }
 `;
@@ -344,6 +345,7 @@ export class WorldScene {
         uDraw: { value: 0 },
         uTime: { value: 0 },
         uIntensity: { value: intensity },
+        uShow: { value: 1 },
         uRes: this.resolution,
       },
       transparent: true,
@@ -360,6 +362,7 @@ export class WorldScene {
     const halo = this.threadMaterial(BLUE, this.options.light ? 0.22 : 0.08);
     halo.uniforms.uDraw = material.uniforms.uDraw;
     halo.uniforms.uTime = material.uniforms.uTime;
+    halo.uniforms.uShow = material.uniforms.uShow;
     const haloTube = new THREE.TubeGeometry(this.threadCurve, 450, 0.16, 6, false);
     this.scene.add(new THREE.Mesh(haloTube, halo));
     return material;
@@ -840,6 +843,9 @@ export class WorldScene {
     this.threadMat.uniforms.uDraw.value =
       this.threadLengths[index] / this.threadLengths[this.threadLengths.length - 1];
     this.threadMat.uniforms.uTime.value = time;
+    // Pas de fil pendant l’ouverture : le logo en particules et l’accroche restent
+    // seuls à l’écran. Il apparaît quand les réalisations montent vers le centre.
+    this.threadMat.uniforms.uShow.value = smooth(0.82, 1, s);
     this.dustMat.uniforms.uTime.value = time;
 
     for (const strand of this.strands) {

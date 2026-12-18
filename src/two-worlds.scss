@@ -41,7 +41,8 @@
   color: #fff8ee;
   text-decoration: none;
   isolation: isolate;
-  transition: transform 0.4s ease;
+  // Pas de transition sur transform : en mode animé, GSAP pilote la
+  // transformation au scroll, et une transition CSS la ferait traîner.
   &:hover .tw-link,
   &:focus-visible .tw-link {
     gap: 14px;

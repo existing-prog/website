@@ -37,6 +37,29 @@ test("home splits into two worlds that lead to the specialised pages", async ({
   await expect(page).toHaveURL(/\/website\/en\/restaurants-shops\/$/);
 });
 
+test("after a refresh mid-split, scrolling back joins the two halves again", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("en/");
+  await expect(page.locator(".tw-section")).toHaveAttribute("data-scene", "animated");
+  // En plein écartement, un redimensionnement force le recalcul de ScrollTrigger.
+  await scrollWorlds(page, 0.5);
+  await page.waitForTimeout(800);
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.waitForTimeout(600);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(600);
+  await scrollWorlds(page, 0);
+  const gap = () =>
+    page.evaluate(() => {
+      const a = document.querySelector(".tw-world-academic")!.getBoundingClientRect();
+      const b = document.querySelector(".tw-world-restaurants")!.getBoundingClientRect();
+      return Math.abs(b.left - a.right);
+    });
+  await expect.poll(gap).toBeLessThan(2);
+});
+
 test("on a phone the two worlds are plain stacked links", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("");

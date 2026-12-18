@@ -139,18 +139,7 @@ export default function LogoHero({ onStart }: { onStart: () => void }) {
                   <span className="hero-line">{tr("Websites for")}</span>
                   <span className="hero-line">{tr("independents")}</span>
                   <span className="hero-line">
-                    {tr("and")}{" "}
-                    <span className="hero-accent">
-                      {tr("restaurants")}
-                      <svg
-                        viewBox="0 0 340 22"
-                        preserveAspectRatio="none"
-                        aria-hidden="true"
-                      >
-                        <path d="M4 14Q160-7 333 9M15 21Q180 4 326 15" />
-                      </svg>
-                      .
-                    </span>
+                    {tr("and")} <span className="hero-accent">{tr("restaurants")}.</span>
                   </span>
                 </h1>
                 <p>

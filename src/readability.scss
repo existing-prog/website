@@ -19,7 +19,9 @@
   .identity-bottom small,
   .about-principles span,
   .site-footer,
-  .site-footer span,
+  // Enfant direct seulement : le point du « lb. » du pied de page (un span dans
+  // .brand-symbol) garde la taille du monogramme.
+  .site-footer > span,
   .site-footer small,
   .chapter-number span,
   .case-hero dt,
@@ -42,7 +44,7 @@
   .story-skip,
   .closing-bottom a,
   .closing-bottom .button,
-  .site-footer a,
+  .site-footer div a,
   .services-note a {
     font-size: 13px !important;
   }

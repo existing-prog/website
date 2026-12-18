@@ -3,6 +3,34 @@
  * Les surfaces, couleurs et lumières sont dans glass-theme.scss, importé en dernier.
  * Les tests layout-parity protègent la hauteur commune des versions FR et ENG.
  */
+/* Archivo : police du site. Une seule famille variable en largeur : titres
+ * élargis (font-stretch 125 %), texte courant en largeur normale. */
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+/* Le monogramme « lb. » en texte (en-tête, pastilles) reste dans la police du
+ * logo vectoriel : un fichier réduit aux seuls caractères l, b et point. */
+@font-face {
+  font-family: "LB Mark";
+  src: url("/fonts/lb-mark.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: block;
+}
+/* Space Grotesk et DM Sans ne servent plus qu’à la maquette du site de
+ * chercheuse (identité propre au client) : chargées seulement si affichée. */
 @font-face {
   font-family: "Space Grotesk";
   src: url("/fonts/space-grotesk.woff2") format("woff2");
@@ -24,7 +52,7 @@ $muted: #a7afbf;
 $line: #303846;
 :root {
   --header-inner-height: 92px;
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Archivo", Arial, sans-serif;
   color: $paper;
   background: $ink;
   font-synthesis: none;
@@ -135,8 +163,9 @@ p {
 h1,
 h2,
 h3 {
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-weight: 500;
+  font-family: "Archivo", Arial, sans-serif;
+  font-weight: 600;
+  font-stretch: 125%;
 }
 h2 {
   font-size: clamp(35px, 4vw, 57px);
@@ -233,7 +262,8 @@ p {
 }
 .brand-symbol {
   font:
-    600 45px/0.8 "Space Grotesk",
+    600 45px/0.8 "LB Mark",
+    "Archivo",
     sans-serif;
   letter-spacing: -4px;
   white-space: nowrap;
@@ -378,7 +408,8 @@ p {
   width: 35px;
   height: 35px;
   font:
-    500 20px "Space Grotesk",
+    500 20px "LB Mark",
+    "Archivo",
     Arial,
     sans-serif;
   letter-spacing: -2px;
@@ -492,7 +523,7 @@ p {
   }
   .window-index {
     font:
-      400 25px "Space Grotesk",
+      400 expanded 25px "Archivo",
       Arial,
       sans-serif;
     span {
@@ -882,7 +913,7 @@ p {
     border-bottom: 1px solid $line;
     > span {
       font:
-        400 45px "Space Grotesk",
+        400 expanded 45px "Archivo",
         Arial,
         sans-serif;
       color: #5f6369;
@@ -984,7 +1015,7 @@ p {
   justify-content: center;
   align-items: center;
   font:
-    500 235px "Space Grotesk",
+    500 expanded 235px "Archivo",
     Arial,
     sans-serif;
   letter-spacing: -25px;
@@ -1137,7 +1168,7 @@ p {
     position: relative;
     em {
       font:
-        italic 1.03em Georgia,
+        italic 400 1em "Archivo",
         serif;
       letter-spacing: -4.5px;
     }
@@ -2962,7 +2993,7 @@ p {
 .service-budget {
   display: block;
   font:
-    500 25px/1.2 "Space Grotesk",
+    500 expanded 25px/1.2 "Archivo",
     Arial,
     sans-serif;
   letter-spacing: -0.8px;
@@ -3344,5 +3375,14 @@ p {
   }
   .closing-heading > .star-mark {
     display: none;
+  }
+}
+
+/* Prix des offres : en largeur normale sur téléphone, pour que « 1 200–2 400 € »
+ * tienne sur une ligne à côté du bouton. */
+@media (max-width: 760px) {
+  .service-budget {
+    font-stretch: 100%;
+    white-space: nowrap;
   }
 }

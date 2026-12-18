@@ -105,7 +105,9 @@
     text-shadow: 0 4px 30px #0b0f17;
     opacity: 0;
     em {
-      font-family: Georgia, serif;
+      font-family: "Archivo", serif;
+      font-style: italic;
+      font-stretch: 100%;
       color: #c6d4e9;
     }
   }
@@ -188,5 +190,27 @@
   .has-world .lh-shade {
     left: -35.2%; // 26 % de la page, rapportés à la largeur de la zone (74 %)
     background: linear-gradient(90deg, #0b0f17b8 0%, #0b0f1780 30%, transparent 62%);
+  }
+}
+
+/* Accroche en Archivo élargie : environ 25 % plus large que l’ancienne police,
+ * d’où des tailles propres à l’ouverture (même encombrement qu’avant). Sur
+ * téléphone, largeur 110 % : les trois lignes tiennent sans retour, en français
+ * comme en anglais (« and restaurants. » est la plus longue). */
+.lh-hero .hero-copy h1 {
+  font-size: clamp(44px, 4.05vw, 62px);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+@media (max-width: 1023px) {
+  .lh-hero .hero-copy h1 {
+    font-size: clamp(44px, 7.4vw, 64px);
+  }
+}
+@media (max-width: 760px) {
+  .lh-hero .hero-copy h1 {
+    font-size: clamp(30px, 9.75vw, 54px);
+    font-stretch: 110%;
+    letter-spacing: -0.03em;
   }
 }

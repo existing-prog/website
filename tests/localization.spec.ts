@@ -154,10 +154,12 @@ test("French remains selectable with blocked browser storage", async ({ page }) 
     .getByRole("button", { name: "Français", exact: true })
     .click();
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
-  await expect(page).toHaveTitle("Lucas Berdy — Votre prochaine étape, en ligne.");
+  await expect(page).toHaveTitle(
+    "Création de sites web pour indépendants et restaurants — Lucas Berdy",
+  );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    /Des portfolios singuliers/,
+    /Je crée des sites clairs/,
   );
 });
 

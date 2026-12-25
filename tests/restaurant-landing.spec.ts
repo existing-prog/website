@@ -6,7 +6,7 @@ test("the restaurant offer is prerendered in both languages around a storefront"
   const fr = await (await request.get("restaurants-commerces/")).text();
   expect(fr).toContain('<html lang="fr"');
   expect(fr).toContain("de pousser la porte.");
-  expect(fr).toContain("Exemple autour de 1 200 €");
+  expect(fr).toContain("Exemple autour de 1 200&nbsp;€");
   expect(fr).toContain("local-storefront.webp");
   expect(fr).not.toContain("pizza-burst/");
   const en = await (await request.get("en/restaurants-shops/")).text();
@@ -20,12 +20,20 @@ test("the storefront opens and rewinds with ordinary scrolling", async ({ page }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("en/restaurants-shops/");
   await expect(page.locator("#restaurants-title")).toBeFocused();
-  const detail = page.locator(".restaurant-visitor-detail").first();
-  await expect(detail).toHaveCSS("opacity", "0");
+  // Part de la largeur du panneau gauche déjà sortie du cadre.
+  const opened = () =>
+    page.locator(".restaurant-pane-left").evaluate((pane) => {
+      const frame = pane.parentElement!.getBoundingClientRect();
+      const box = pane.getBoundingClientRect();
+      return Math.round(((frame.left - box.left) / box.width) * 10) / 10;
+    });
+  await expect.poll(opened).toBe(0);
+  for (const detail of await page.locator(".restaurant-visitor-detail").all())
+    await expect(detail).toHaveCSS("opacity", "1");
   await page.evaluate(() => scrollTo({ top: 230, behavior: "instant" }));
-  await expect(detail).toHaveCSS("opacity", "1");
+  await expect.poll(opened).toBe(1);
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-  await expect(detail).toHaveCSS("opacity", "0");
+  await expect.poll(opened).toBe(0);
 });
 
 test("reduced motion shows the open storefront immediately", async ({ page }) => {

@@ -87,7 +87,7 @@ export default function RestaurantLanding({ onStart }: { onStart: () => void }) 
             invalidateOnRefresh: true,
           },
         });
-        // Les deux panneaux coulissent vers les bords et dégagent les informations.
+        // Les deux panneaux coulissent vers les bords ; les informations restent visibles.
         timeline
           .fromTo(
             ".restaurant-pane-left",
@@ -100,11 +100,6 @@ export default function RestaurantLanding({ onStart }: { onStart: () => void }) 
             { xPercent: 0, visibility: "visible" },
             { xPercent: 101 },
             0,
-          )
-          .from(
-            windowFrame.querySelectorAll(".restaurant-visitor-detail"),
-            { opacity: 0, y: 12, duration: 0.2, stagger: 0.08 },
-            0.2,
           );
       },
       windowFrame,

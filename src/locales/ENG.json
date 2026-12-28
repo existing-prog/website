@@ -1,6 +1,6 @@
 {
   "Project desk — Lucas Berdy": "Project desk — Lucas Berdy",
-  "Lucas Berdy — Your next chapter, online.": "Lucas Berdy — Your next chapter, online.",
+  "Websites for independents and restaurants — Lucas Berdy": "Websites for independents and restaurants — Lucas Berdy",
   "Browser storage is unavailable. Changes are temporary and may be lost when this page closes. Download a copy of important briefs.": "Browser storage is unavailable. Changes are temporary and may be lost when this page closes. Download a copy of important briefs.",
   "Draft saved on this device. It has not been sent to Lucas.": "Draft saved on this device. It has not been sent to Lucas.",
   "Draft removed from this device.": "Draft removed from this device.",
@@ -271,7 +271,7 @@
   "Start a project like {{name}}": "Start a project like {{name}}",
   "Show {{name}}": "Show {{name}}",
   "Project request — {{service}}": "Project request — {{service}}",
-  "meta.description": "Distinctive portfolios, business websites and ongoing care. Work directly with frontend developer Lucas Berdy. Explore the work and plan your next website.",
+  "meta.description": "I design and build clear, fast, phone-friendly websites for independents, restaurants, shops and researchers. Projects from €600, with a written quote before we start.",
   "export.filename": "lucas-berdy-project-brief.txt",
   "export.body": "PROJECT REQUEST — {{service}}\n\nName: {{name}}\nEmail: {{email}}\nBusiness: {{company}}\nExisting website: {{website}}\nPages / scope: {{pages}}\nInterested in: {{extras}}\nPreferred timeline: {{timeline}}\n\nPROJECT BRIEF\n{{brief}}\n\nINDICATIVE SERVICE BUDGET GUIDE\n{{budget}} — a starter-scope guide, not a quote or a confirmed total. Larger scopes, optional features, applicable taxes and external costs are confirmed in the written quote.\n\nPlease review my requirements and send a tailored quote. I understand that scope, price and dates need to be agreed before work starts.",
   "Your business. Impossible to ignore.": "Your business. Impossible to ignore.",

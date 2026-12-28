@@ -170,7 +170,7 @@ function App() {
                   ? tr("Kasa — Case study · Lucas Berdy")
                   : caseStudy
                     ? tr("Samantha Ramsey — Case study · Lucas Berdy")
-                    : tr("Lucas Berdy — Your next chapter, online.");
+                    : tr("Websites for independents and restaurants — Lucas Berdy");
     const description =
       landingId === "restaurants"
         ? tr(

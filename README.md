@@ -64,6 +64,10 @@ The build itself needs that browser for prerendering.
 
 Tests start the production preview automatically. Set `CHROMIUM_PATH` to use an existing Chromium executable. Set `TEST_WEBKIT=1` to also test WebKit after installing it with `npx playwright install --with-deps webkit`. `TEST_URL` can point tests at an already running deployment.
 
+## Prototypes (`lab/`)
+
+The pizza prototypes and their files stay in the repository and open with `npm run dev`, but they are not published: `npm run build` leaves their pages out, then `scripts/prune-lab.mjs` removes from `dist/` the public files that only they use. To test them, run `npm run build:lab && npm run test:lab`, then `npm run build` again before testing the site.
+
 ## GitHub Pages
 
 Settings → Pages must use **GitHub Actions**. Pushes to `main` install dependencies, typecheck, build, run Chromium regression tests and deploy `dist/`. No manual source copying is needed.

@@ -440,7 +440,7 @@ export default function ProjectBuilder({
                       onChange={(e) => update("email", e.target.value)}
                       required
                       maxLength={200}
-                      placeholder="alex@yourbusiness.com"
+                      placeholder={tr("alex@yourbusiness.com")}
                     />
                   </label>
                   <label>

@@ -91,9 +91,9 @@
   padding-block: 100px;
   background: #eee9e2;
   color: #252d39;
-  .eyebrow {
-    color: #725944;
-  }
+  // Par la variable : la règle générale .case-study .eyebrow, chargée après,
+  // l’emporterait sur une couleur posée ici.
+  --case-accent: #725944;
   .kasa-section-heading > p:not(.eyebrow),
   .kasa-chapter-copy > p {
     color: #4b5667;

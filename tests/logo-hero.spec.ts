@@ -94,15 +94,28 @@ test("a light sweeps the formed logo and the mouse lights nearby particles", asy
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("en/");
   await expect(page.locator(".lh-hero")).toHaveAttribute("data-scene", "animated");
+  // Le fond 3D se charge après la page ; sans carte graphique (CI), la
+  // compilation de ses shaders bloque la page quelques secondes. On l’attend
+  // pour ne pas mesurer la lumière pendant ce temps (absent si pas de WebGL).
+  await page
+    .waitForFunction(
+      () => document.documentElement.classList.contains("has-world"),
+      null,
+      {
+        timeout: 20000,
+      },
+    )
+    .catch(() => {});
+  await page.waitForTimeout(1000);
   const lit = () =>
     page.locator(".lh-canvas").evaluate((c) => Number(c.dataset.lit ?? 0));
   // Logo dispersé, pointeur hors de la scène : le reflet n’éclaire rien.
   await page.mouse.move(5, 890);
   await page.waitForTimeout(5000);
   expect(await lit()).toBe(0);
-  // Logo formé : le reflet le traverse au moins une fois en 4,5 s.
   await scrollHero(page, 1);
-  await expect.poll(lit, { timeout: 6000, intervals: [100] }).toBeGreaterThan(100);
+  // Logo formé : le reflet le traverse toutes les 4,5 s (deux passages possibles).
+  await expect.poll(lit, { timeout: 10000, intervals: [100] }).toBeGreaterThan(100);
   // La souris au milieu du logo éclaire les particules autour d’elle.
   const box = (await page.locator(".lh-logo-area").boundingBox())!;
   await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.5);

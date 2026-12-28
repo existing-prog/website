@@ -1,6 +1,8 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
+  // Prototypes non publiés : `npm run build:lab && npm run test:lab`.
+  testIgnore: process.env.LAB ? [] : /pizza-(lab|gesture|cartoon)\.spec\.ts/,
   fullyParallel: false,
   workers: 1,
   timeout: 30000,

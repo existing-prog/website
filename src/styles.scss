@@ -3174,6 +3174,10 @@ p {
 }
 .builder-bottom .final-actions {
   min-width: 0;
+  .button {
+    justify-content: center;
+    gap: 10px;
+  }
 }
 .builder-bottom .save-button {
   white-space: normal;

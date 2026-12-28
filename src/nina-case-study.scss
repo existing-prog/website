@@ -93,9 +93,7 @@
   color: #202a25;
   padding-block: 95px 65px;
   overflow: clip;
-  .eyebrow {
-    color: #4c6654;
-  }
+  --case-accent: #4c6654; // variable : voir .kasa-journey
   h2 {
     max-width: 720px;
   }

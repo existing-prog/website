@@ -74,6 +74,17 @@
     0 6px 30px #a1b8f345,
     inset 0 1px 0 #fff;
 }
+// Écran tactile : le survol reste actif après un appui. Garder la couleur normale.
+@media (hover: none) {
+  .button.primary:hover:not(:focus-visible) {
+    background: linear-gradient(135deg, #f0f4fc, #cbd8ed);
+    color: #111824;
+    border-color: #eff5ff;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 5px 22px #a5c3f011;
+  }
+}
 .header-cta:is(:hover, :focus-visible),
 .chapter-cta:is(:hover, :focus-visible) {
   background: #d7e7ff;

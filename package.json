@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/prune-lab.mjs && node scripts/prerender.mjs",
+    "build:lab": "tsc --noEmit && vite build --mode lab && node scripts/prerender.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "playwright test",
+    "test:lab": "LAB=1 playwright test pizza-lab pizza-gesture pizza-cartoon",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

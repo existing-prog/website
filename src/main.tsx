@@ -12,7 +12,7 @@ import {
   sameView,
   type View,
 } from "./routes";
-import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -42,16 +42,35 @@ import { useScrollHeader } from "./useScrollHeader";
 import "./interaction-polish.scss";
 import "./readability.scss";
 import "./approach-person.scss";
+import { lazyPage } from "./lazyPage";
 import LogoHero from "./LogoHero";
 import TwoWorlds from "./TwoWorlds";
 import WorldBackdrop from "./world/WorldBackdrop";
 
-const SamanthaCaseStudy = lazy(() => import("./SamanthaCaseStudy"));
-const KasaCaseStudy = lazy(() => import("./KasaCaseStudy"));
-const NinaCaseStudy = lazy(() => import("./NinaCaseStudy"));
-const AtelierPizzaCaseStudy = lazy(() => import("./AtelierPizzaCaseStudy"));
-const AcademicLanding = lazy(() => import("./AcademicLanding"));
-const RestaurantLanding = lazy(() => import("./RestaurantLanding"));
+const [SamanthaCaseStudy, loadSamantha] = lazyPage(() => import("./SamanthaCaseStudy"));
+const [KasaCaseStudy, loadKasa] = lazyPage(() => import("./KasaCaseStudy"));
+const [NinaCaseStudy, loadNina] = lazyPage(() => import("./NinaCaseStudy"));
+const [AtelierPizzaCaseStudy, loadAtelier] = lazyPage(
+  () => import("./AtelierPizzaCaseStudy"),
+);
+const [AcademicLanding, loadAcademic] = lazyPage(() => import("./AcademicLanding"));
+const [RestaurantLanding, loadRestaurants] = lazyPage(
+  () => import("./RestaurantLanding"),
+);
+
+/** Code de la page demandée par l’URL, à charger avant le premier rendu React. */
+function loadCurrentPage(): Promise<unknown> | undefined {
+  const { view } = parsePath(location.pathname);
+  if (view.kind === "landing")
+    return view.id === "academic" ? loadAcademic() : loadRestaurants();
+  if (view.kind === "case")
+    return {
+      samantha: loadSamantha,
+      kasa: loadKasa,
+      nina: loadNina,
+      "atelier-pizza": loadAtelier,
+    }[view.id]();
+}
 
 function Mark({ className = "" }: { className?: string }) {
   return (
@@ -814,9 +833,12 @@ function App() {
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-// Le HTML pré-rendu reste affiché pendant le chargement du catalogue de langue,
-// puis React prend le relais en remplaçant ce contenu.
-void i18nReady.then(() =>
+// Le HTML pré-rendu reste affiché pendant le chargement du catalogue de langue
+// et du code de la page, puis React prend le relais en remplaçant ce contenu.
+// Sans cette attente, le texte déjà lisible disparaîtrait un instant. En cas
+// d’échec du chargement, le rendu a lieu quand même et Suspense réessaie.
+const pageReady = loadCurrentPage()?.catch(() => {});
+void Promise.all([i18nReady, pageReady]).then(() =>
   createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
       <App />

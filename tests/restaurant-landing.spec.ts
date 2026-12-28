@@ -6,7 +6,7 @@ test("the restaurant offer is prerendered in both languages around a storefront"
   const fr = await (await request.get("restaurants-commerces/")).text();
   expect(fr).toContain('<html lang="fr"');
   expect(fr).toContain("de pousser la porte.");
-  expect(fr).toContain("Exemple autour de 1 200&nbsp;€");
+  expect(fr).toContain("Exemple autour de 1&nbsp;200&nbsp;€");
   expect(fr).toContain("local-storefront.webp");
   expect(fr).not.toContain("pizza-burst/");
   const en = await (await request.get("en/restaurants-shops/")).text();

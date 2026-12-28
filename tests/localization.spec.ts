@@ -113,7 +113,7 @@ test("language changes preserve the form and local drafts and localize exports",
     .getAttribute("href");
   const body = new URLSearchParams(href!.split("?")[1]).get("body")!;
   expect(body).toContain("DEMANDE DE PROJET — Site professionnel");
-  expect(body).toContain("Pages / périmètre : 2 à 5 pages");
+  expect(body).toContain("Pages / périmètre\u00a0: 2 à 5 pages");
   expect(body).toContain("Animations discrètes");
   expect(body).toContain(brief);
   expect(body).not.toContain("PROJECT REQUEST");
